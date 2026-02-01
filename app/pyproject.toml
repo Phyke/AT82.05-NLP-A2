@@ -1,0 +1,58 @@
+[project]
+name = "app"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "streamlit>=1.53.1",
+    "nltk>=3.9.1",
+]
+
+
+[project.optional-dependencies]
+"cpu" = ["torch>=2.9.1", "torchvision>=0.24.1"]
+"gpu" = ["torch>=2.9.1", "torchvision>=0.24.1"]
+
+[tool.uv]
+conflicts = [[{ extra = "cpu" }, { extra = "gpu" }]]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cu130", extra = "gpu" },
+]
+torchvision = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cu130", extra = "gpu" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.ruff]
+select = ["ALL"]
+ignore = [
+    "D",       # docstring related rules
+    "T201",    # print found
+    "T203",    # pprint found
+    "ERA001",  # commented-out code found
+    "PLR2004", # Magic number
+    # "PTH",     # Pathlib should be used over os.path
+    # "E741",    # Ambiguous variable name e.g. 'l'
+    "N803",    # Argument name should be lowercase (for X_train, A)
+    "N806",    # Variable in function should be lowercase (for X_train)
+    "NPY002",  # np.number is deprecated
+    "PLR0913", # Too many arguments
+    "PLR0915", # Too many statements
+    # "PLC0415", # Import should be at the top of the file
+    # "S101",    # Use of assert detected
+    "RET504", # Unnecessary assignment to variable before return
+]
